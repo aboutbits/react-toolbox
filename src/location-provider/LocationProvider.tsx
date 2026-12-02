@@ -1,4 +1,4 @@
-import React, { createContext, useEffect, useState } from 'react'
+import React, { createContext, useCallback, useEffect, useState } from 'react'
 import { useInterval } from '../index'
 import { getCurrentLocation } from './getCurrentLocation'
 
@@ -19,7 +19,7 @@ export const LocationProvider: React.FC<{
     location: null,
   })
 
-  const updateLocation = () => {
+  const updateLocation = useCallback(() => {
     getCurrentLocation(highAccuracy)
       .then((position) => {
         setLocation({ location: position })
@@ -27,11 +27,11 @@ export const LocationProvider: React.FC<{
       .catch(() => {
         setLocation({ location: null })
       })
-  }
+  }, [highAccuracy])
 
   useEffect(() => {
     updateLocation()
-  }, [])
+  }, [updateLocation])
 
   useInterval(() => {
     updateLocation()
