@@ -1,12 +1,13 @@
 import { RenderResult, render } from '@testing-library/react'
 import isMatching from 'css-mediaquery'
+import { vi } from 'vitest'
 import { useMatchMediaQuery } from '../useMatchMediaQuery'
 
 beforeEach(() => {
   // mock window.matchMedia (use 'css-mediaquery')
-  window.matchMedia = jest.fn().mockImplementation((query: string) => {
+  window.matchMedia = vi.fn().mockImplementation((query: string) => {
     return {
-      addListener: jest.fn(),
+      addListener: vi.fn(),
       media: query,
       matches: isMatching.match(query, {
         width: 500,
