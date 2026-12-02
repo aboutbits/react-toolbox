@@ -31,8 +31,8 @@
     "dist/**/*"
   ],
   "engines": {
-    "npm": ">=10",
-    "node": ">=18"
+    "npm": ">=11",
+    "node": "^26"
   },
   "scripts": {
     "build": "rimraf dist && npm run build:esm && npm run build:cjs",
@@ -56,6 +56,7 @@
     "@testing-library/react": "^16.3.3",
     "@types/css-mediaquery": "^0.1.4",
     "@types/jest": "^29.5.12",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "css-mediaquery": "^0.1.2",
