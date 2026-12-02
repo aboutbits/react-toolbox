@@ -23,21 +23,18 @@
     "registry": "https://npm.pkg.github.com",
     "access": "public"
   },
+  "type": "module",
   "sideEffects": false,
-  "main": "dist/cjs/index.js",
-  "module": "dist/esm/index.js",
   "files": [
     "readme.md",
-    "dist/**/*"
+    "dist"
   ],
   "engines": {
     "npm": ">=11",
     "node": "^26"
   },
   "scripts": {
-    "build": "rimraf dist && npm run build:esm && npm run build:cjs",
-    "build:esm": "tsc -p tsconfig.esm.json",
-    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "tsdown",
     "lint": "eslint --cache",
     "lint:fix": "npm run lint -- --fix",
     "test": "vitest run --passWithNoTests",
@@ -65,7 +62,7 @@
     "prettier": "^3.2.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rimraf": "^5.0.5",
+    "tsdown": "^0.23.8",
     "typescript": "~6.0.3",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
@@ -73,5 +70,9 @@
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./package.json": "./package.json"
   }
 }
