@@ -7,7 +7,10 @@
     "declarationMap": true,
     "sourceMap": false,
     "removeComments": true,
-    "incremental": false
+    "incremental": false,
+    "rootDir": "./src",
+    "moduleResolution": "node10",
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["src/vitest.ts", "**/__test__/*", "**/__tests__/*"],
   "include": ["src"]
