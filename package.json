@@ -43,7 +43,7 @@
     "prepublishOnly": "npm run checks",
     "prepare": "npm run build",
     "preversion": "npm run checks",
-    "version": "npm run test && npm run lint && git add -A src",
+    "version": "git add -A src",
     "postversion": "git push && git push --tags",
     "test:watch": "vitest watch --passWithNoTests"
   },
