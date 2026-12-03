@@ -1,36 +1,33 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
+
+const isMatchMediaSupported = (): boolean =>
+  typeof window === 'object' && typeof window.matchMedia === 'function'
+
+const getServerSnapshot = (): undefined => undefined
 
 function useMatchMediaQuery(query: string): boolean | undefined {
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  if (typeof window !== 'object' || !window.matchMedia) {
-    return
-  }
+  const subscribe = useCallback(
+    (onChange: () => void) => {
+      if (!isMatchMediaSupported()) {
+        return () => undefined
+      }
 
-  const [matches, setMatches] = useState(window.matchMedia(query).matches)
-
-  useEffect(() => {
-    const media = window.matchMedia(query)
-
-    if (media.matches !== matches) {
-      setMatches(media.matches)
-    }
-
-    const listener = () => {
-      setMatches(media.matches)
-    }
-
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-    if (media.addEventListener) {
-      media.addEventListener('change', listener)
-    }
-
-    return () => {
+      const media = window.matchMedia(query)
       // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-      media.removeEventListener?.('change', listener)
-    }
-  }, [matches, query])
+      media.addEventListener?.('change', onChange)
 
-  return matches
+      return () => {
+        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+        media.removeEventListener?.('change', onChange)
+      }
+    },
+    [query],
+  )
+
+  const getSnapshot = (): boolean | undefined =>
+    isMatchMediaSupported() ? window.matchMedia(query).matches : undefined
+
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot)
 }
 
 export { useMatchMediaQuery }

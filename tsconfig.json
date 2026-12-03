@@ -1,8 +1,10 @@
 {
   "extends": "@aboutbits/ts-config/react",
   "compilerOptions": {
-    "moduleResolution": "node",
-    "skipLibCheck": true
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
+    "types": ["vitest/globals"]
   },
   "exclude": ["node_modules", "dist"],
   "include": ["**/*.ts", "**/*.tsx", "**/*.js"]
