@@ -8,4 +8,5 @@ export default defineConfig({
   target: 'es2025',
   dts: true,
   exports: true,
+  unbundle: true,
 })
