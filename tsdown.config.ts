@@ -5,7 +5,7 @@ export default defineConfig({
   format: 'esm',
   platform: 'neutral',
   // set explicitly, otherwise tsdown derives a Node target from engines.node
-  target: 'es2020',
+  target: 'es2025',
   dts: true,
   exports: true,
 })
